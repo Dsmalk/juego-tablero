@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Juego — Ruta Serpenteante hacia la META 🎲 (Online)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- LEFT: Controles + Online -->
+  <aside class="panel sidebar">
+    <h1>🎮 Controles</h1>
+    <div class="sub">Objetivo: llegar a la <b>META</b>. Camino serpenteante. Si te pasás, rebotás.</div>
+
+    <div class="dice-wrap" aria-live="polite">
+      <div id="die" class="die" aria-label="Dado">
+        <span class="pip" data-i="0"></span><span class="pip" data-i="1"></span><span class="pip" data-i="2"></span>
+        <span class="pip" data-i="3"></span><span class="pip" data-i="4"></span><span class="pip" data-i="5"></span>
+        <span class="pip" data-i="6"></span><span class="pip" data-i="7"></span><span class="pip" data-i="8"></span>
+      </div>
+    </div>
+    <div id="rollLbl" class="roll-label tiny">Tirá para arrancar</div>
+    <button id="rollBtn" class="btn" aria-label="Tirar dado (Espacio/Enter)">Tirar dado</button>
+    <div class="divider"></div>
+
+    <!-- ONLINE -->
+    <h1>🌐 Online</h1>
+    <div class="net">
+      <div class="hint">Elegí: crear sala (Host = J1) o unirte (Invitado = J2).</div>
+      <div class="net-actions">
+        <button id="hostBtn" class="btn">Crear sala (Host)</button>
+        <button id="joinBtn" class="btn btn-join">Unirse (Invitado)</button>
+      </div>
+      <input id="roomInput" placeholder="Pegar ID de sala para unirse" />
+      <div class="idbox" id="myIdBox">ID: —</div>
+      <div class="hint" id="netStatus">Offline</div>
+    </div>
+  </aside>
+
+  <!-- CENTER: Tablero -->
+  <main class="main">
+    <div class="board-wrap panel">
+      <div id="board" class="board" style="--C:13; --R:9"></div>
+    </div>
+  </main>
+
+  <!-- RIGHT: Marcador + Historial -->
+  <aside class="panel rightbar">
+    <h1>📊 Marcador</h1>
+    <div class="scores">
+      <div id="s1" class="score active"><div class="row">🔴 J1 <small id="p1">0 pts</small></div></div>
+      <div id="s2" class="score"><div class="row">🔵 J2 <small id="p2">0 pts</small></div></div>
+    </div>
+    <div class="divider"></div>
+    <h1>📝 Jugadas</h1>
+    <div id="history" class="history" aria-live="polite"></div>
+  </aside>
+
+  <!-- Modal cartas mínima -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="cardTitle" style="display:none">
+    <div class="backdrop"></div>
+    <div class="card">
+      <h3 id="cardTitle">🃏 Carta Sorpresa</h3>
+      <p id="cardText">Texto de la carta…</p>
+      <div class="actions">
+        <button id="cardOk" class="btn btn-light">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PeerJS CDN (sin instalar nada) -->
+  <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+  <!-- Juego -->
+  <script defer src="game.js"></script>
+</body>
+</html>
